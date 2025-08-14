@@ -1,0 +1,8 @@
+# Ignore everything in uploads
+uploads/*
+
+# But not the folder itself
+!uploads/
+
+# Allow .gitkeep or similar placeholder files
+!uploads/.gitkeep

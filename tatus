@@ -1,0 +1,10 @@
+[33m0003c80[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31mnew-origin/main[m[33m)[m Update project with enhanced messaging system and improved gitignore protection
+[33m841a904[m messgeing done
+[33m6461238[m fixed profile and removed unwanted scripts
+[33mfaf7cd0[m Remove mock data fallbacks from consultant profile when viewed by organizations
+[33m29ca6b9[m Revert "remove unused ConsultantDetail component and reuse Profile.tsx for organization view"
+[33mb38ba1e[m remove unused ConsultantDetail component and reuse Profile.tsx for organization view
+[33m06e603d[m improve consultant card user experience - make entire card clickable
+[33m97bf069[m Resolve merge conflict and integrate save/unsave functionality
+[33m95baf00[m save unsave consultant
+[33m94ef86b[m made chanegs in the messges page

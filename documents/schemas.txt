@@ -1,0 +1,210 @@
+users:
+- id (Primary Key)
+- email (Unique)
+- password_hash
+- role (enum: 'consultant', 'organization', 'admin')
+- first_name
+- last_name
+- is_verified
+- is_active
+- created_at
+- updated_at
+- last_login
+
+consultant_profiles:
+- id (Primary Key)
+- user_id (Foreign Key -> users.id)
+- title
+- bio (TEXT)
+- location
+- phone
+- languages
+- specialization
+- experience_level (enum: 'Entry-Level (0-3 years)', 'Mid-Level (3-7 years)', 'Senior-Level (7-15 years)', 'Expert-Level (15+ years)')
+- education (TEXT)
+- certifications
+- primary_skills (TEXT)
+- services_offered (TEXT)
+- work_preferences
+- consulting_mode (enum: 'Remote', 'In-Person', 'Hybrid')
+- pricing_structure (enum: 'Hourly Rate', 'Per Project Fee', 'Retainer Fee')
+- hourly_rate
+- payment_preferences
+- avatar_url
+- profile_completion_percentage
+- is_featured
+- response_time
+- completed_orders
+- rating_average
+- total_reviews
+- is_online
+- created_at
+- updated_at
+
+organization_profiles:
+- id (Primary Key)
+- user_id (Foreign Key -> users.id)
+- company_name
+- company_size (enum: 'Small (1-50)', 'Medium (51-500)', 'Large (500+)')
+- industry
+- office_locations (TEXT)
+- contact_person
+- phone
+- preferred_communication
+- consulting_type
+- engagement_duration
+- budget_range
+- work_mode_preferences
+- required_expertise_level
+- description (TEXT)
+- profile_completion_percentage
+- created_at
+- updated_at
+
+consulting_requests:
+- id (Primary Key)
+- organization_id (Foreign Key -> organization_profiles.id)
+- project_title
+- consulting_type
+- description (TEXT)
+- expertise_level
+- duration
+- budget_type (enum: 'Hourly Rate', 'Per Project', 'Fixed Retainer')
+- budget_min
+- budget_max
+- work_modes (JSON/Array)
+- location
+- application_deadline
+- contact_person
+- contact_email
+- contact_phone
+- communication_method
+- status (enum: 'draft', 'published', 'closed', 'in_progress', 'completed')
+- created_at
+- updated_at
+
+request_applications:
+- id (Primary Key)
+- request_id (Foreign Key -> consulting_requests.id)
+- consultant_id (Foreign Key -> consultant_profiles.id)
+- proposal_text (TEXT)
+- proposed_rate
+- estimated_duration
+- status (enum: 'pending', 'accepted', 'rejected', 'withdrawn')
+- submitted_at
+- updated_at
+
+messages:
+- id (Primary Key)
+- sender_id (Foreign Key -> users.id)
+- recipient_id (Foreign Key -> users.id)
+- request_id (Foreign Key -> consulting_requests.id, nullable)
+- subject
+- content (TEXT)
+- is_read
+- sent_at
+- read_at
+
+documents:
+- id (Primary Key)
+- user_id (Foreign Key -> users.id)
+- document_type (enum: 'certificate', 'insurance', 'portfolio', 'contract', 'other')
+- file_name
+- file_path
+- file_size
+- mime_type
+- is_verified
+- uploaded_at
+- verified_at
+
+subscription_plans:
+- id (Primary Key)
+- name
+- role_type (enum: 'consultant', 'organization')
+- price_monthly
+- price_yearly
+- features (JSON)
+- max_applications_monthly
+- max_contacts_monthly
+- max_documents
+- is_featured
+- is_active
+- created_at
+- updated_at
+
+user_subscriptions:
+- id (Primary Key)
+- user_id (Foreign Key -> users.id)
+- plan_id (Foreign Key -> subscription_plans.id)
+- status (enum: 'active', 'trial', 'cancelled', 'expired')
+- start_date
+- end_date
+- auto_renew
+- created_at
+- updated_at
+
+reviews:
+- id (Primary Key)
+- reviewer_id (Foreign Key -> users.id)
+- reviewee_id (Foreign Key -> users.id)
+- request_id (Foreign Key -> consulting_requests.id)
+- rating (1-5)
+- comment (TEXT)
+- is_public
+- created_at
+- updated_at
+
+search_history:
+- id (Primary Key)
+- user_id (Foreign Key -> users.id)
+- search_query
+- filters (JSON)
+- results_count
+- searched_at
+
+favorites:
+- id (Primary Key)
+- user_id (Foreign Key -> users.id)
+- consultant_id (Foreign Key -> consultant_profiles.id, nullable)
+- request_id (Foreign Key -> consulting_requests.id, nullable)
+- created_at
+
+consultant_availability:
+- id (Primary Key)
+- consultant_id (Foreign Key -> consultant_profiles.id)
+- day_of_week (0-6, 0=Sunday)
+- start_time
+- end_time
+- is_available
+- timezone
+- created_at
+- updated_at
+
+platform_analytics:
+- id (Primary Key)
+- metric_name
+- metric_value
+- user_id (Foreign Key -> users.id, nullable)
+- date_recorded
+- metadata (JSON)
+
+notifications:
+- id (Primary Key)
+- user_id (Foreign Key -> users.id)
+- type (enum: 'message', 'application', 'subscription', 'system')
+- title
+- content
+- is_read
+- action_url
+- created_at
+- read_at
+
+admin_actions:
+- id (Primary Key)
+- admin_id (Foreign Key -> users.id)
+- action_type
+- target_user_id (Foreign Key -> users.id, nullable)
+- target_resource_type
+- target_resource_id
+- description
+- performed_at
